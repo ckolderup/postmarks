@@ -1,6 +1,6 @@
 import express from 'express';
 import * as linkify from 'linkifyjs';
-import { data, actorInfo } from '../util.js';
+import { data, actorInfo, instanceType, instanceVersion } from '../util.js';
 import { isAuthenticated } from '../session-auth.js';
 
 const router = express.Router();
@@ -55,6 +55,8 @@ router.get('/', async (req, res) => {
 router.get('/about', async (req, res) => {
   res.render('about', {
     title: 'About',
+    instanceType,
+    instanceVersion: instanceVersion === 'undefined' ? null : instanceVersion,
     actorInfo,
     domain: req.app.get('domain'),
   });
